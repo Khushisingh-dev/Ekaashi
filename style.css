@@ -1,0 +1,153 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Crimson Text', serif;
+}
+
+body {
+    background: #0f0f12;
+    color: #eaeaea;
+    height: 100vh;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+}
+
+.header {
+    padding: 20px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    background: #16161c;
+    border-bottom: 1px solid #2a2a35;
+    letter-spacing: 1px;
+}
+
+.chat {
+    flex: 1;
+    padding: 20px;
+    background: #0f0f12;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.chat::-webkit-scrollbar {
+    display: none;
+}
+
+.message {
+    width: fit-content;
+    max-width: 60%;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 18px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.user {
+    background: #1e1e26;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.bot {
+    background: #262631;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.time {
+    font-size: 12px;
+    opacity: 0.6;
+    margin-top: 6px;
+}
+
+.input-area {
+    display: flex;
+    padding: 15px;
+    background: #16161c;
+    border-top: 1px solid #2a2a35;
+}
+
+input {
+    flex: 1;
+    background: #0f0f12;
+    border: 1px solid #2a2a35;
+    color: #eaeaea;
+    padding: 12px 15px;
+    font-size: 16px;
+    border-radius: 8px;
+    outline: none;
+}
+
+button {
+    margin-left: 12px;
+    padding: 12px 20px;
+    font-size: 16px;
+    background: #2d2d3a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3a3a4a;
+}
+
+@media (max-width: 600px) {
+
+    .chat {
+        padding: 12px;
+    }
+
+    .message {
+        max-width: 85%;
+        font-size: 16px;
+        padding: 10px 14px;
+    }
+
+    .time {
+        font-size: 11px;
+    }
+
+    .input-area {
+        padding: 10px;
+    }
+
+    input {
+        font-size: 15px;
+        padding: 10px 12px;
+    }
+
+    button {
+        padding: 10px 14px;
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    .message {
+        max-width: 75%;
+        font-size: 17px;
+    }
+
+    input {
+        font-size: 16px;
+    }
+
+    button {
+        font-size: 16px;
+    }
+}
