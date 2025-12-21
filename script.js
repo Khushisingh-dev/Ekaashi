@@ -105,3 +105,28 @@ input.addEventListener("keypress", (e) => {
 
 // Initial load
 renderMessages();
+
+// ================================
+// Mobile keyboard input auto-focus fix
+// ================================
+
+input.addEventListener("focus", () => {
+    setTimeout(() => {
+        input.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, 300);
+});
+
+// Extra safety for Android Chrome
+if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", () => {
+        setTimeout(() => {
+            input.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }, 300);
+    });
+}

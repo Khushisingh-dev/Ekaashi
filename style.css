@@ -115,6 +115,10 @@ button:hover {
         overflow: hidden;
     }
 
+     html, body {
+        scroll-behavior: smooth;
+    }
+
     .app {
         height: 100dvh;
     }
