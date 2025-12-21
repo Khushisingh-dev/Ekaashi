@@ -130,3 +130,11 @@ if (window.visualViewport) {
         }, 300);
     });
 }
+
+// Ensure input works even after reload / offline
+window.addEventListener("load", () => {
+    input.blur();
+    setTimeout(() => {
+        input.focus();
+    }, 100);
+});
