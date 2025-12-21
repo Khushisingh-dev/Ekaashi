@@ -105,28 +105,40 @@ button:hover {
     background: #3a3a4a;
 }
 
-@media (max-width: 600px) {
+/* ===============================
+   Mobile keyboard fix (<=460px)
+================================ */
+@media (max-width: 460px) {
+
+    body {
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    .app {
+        height: 100dvh;
+    }
 
     .chat {
         padding: 12px;
-    }
-
-    .message {
-        max-width: 85%;
-        font-size: 16px;
-        padding: 10px 14px;
-    }
-
-    .time {
-        font-size: 11px;
+        padding-bottom: 90px; /* input ke liye space */
+        overflow-y: auto;
     }
 
     .input-area {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
         padding: 10px;
+        background: #16161c;
+        border-top: 1px solid #2a2a35;
+        padding-bottom: calc(10px + env(safe-area-inset-bottom));
     }
 
     input {
-        font-size: 15px;
+        font-size: 16px; /* iPhone zoom fix */
         padding: 10px 12px;
     }
 
@@ -134,20 +146,9 @@ button:hover {
         padding: 10px 14px;
         font-size: 15px;
     }
-}
-
-@media (min-width: 601px) and (max-width: 900px) {
 
     .message {
-        max-width: 75%;
-        font-size: 17px;
-    }
-
-    input {
-        font-size: 16px;
-    }
-
-    button {
+        max-width: 85%;
         font-size: 16px;
     }
 }
