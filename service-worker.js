@@ -1,4 +1,4 @@
-const CACHE_NAME = "ekaashi-cache-v1";
+const CACHE_NAME = "ekaashi-cache-v5";
 
 const FILES_TO_CACHE = [
   "/",
@@ -9,16 +9,64 @@ const FILES_TO_CACHE = [
   "/fonts/CrimsonText-Bold.ttf"
 ];
 
+// Install: cache files & activate immediately
 self.addEventListener("install", (event) => {
+  self.skipWaiting();
+
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE))
+    caches.open(CACHE_NAME).then((cache) => {
+      return cache.addAll(FILES_TO_CACHE);
+    })
   );
 });
 
-self.addEventListener("fetch", (event) => {
-  event.respondWith(
-    caches.match(event.request).then(
-      (response) => response || fetch(event.request)
+// Activate: delete old caches & take control
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys.map((key) => {
+          if (key !== CACHE_NAME) {
+            return caches.delete(key);
+          }
+        })
+      )
     )
+  );
+
+  self.clients.claim();
+});
+
+// Fetch strategy
+self.addEventListener("fetch", (event) => {
+  // For HTML: always try network first
+  if (event.request.mode === "navigate") {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          return caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, response.clone());
+            return response;
+          });
+        })
+        .catch(() => caches.match("/index.html"))
+    );
+    return;
+  }
+
+  // For CSS / JS / Fonts: cache first
+  event.respondWith(
+    caches.match(event.request).then((cachedResponse) => {
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+
+      return fetch(event.request).then((networkResponse) => {
+        return caches.open(CACHE_NAME).then((cache) => {
+          cache.put(event.request, networkResponse.clone());
+          return networkResponse;
+        });
+      });
+    })
   );
 });

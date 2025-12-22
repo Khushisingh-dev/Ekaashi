@@ -6,6 +6,11 @@ const messagesDiv = document.getElementById("messages");
 const input = document.getElementById("input");
 const sendBtn = document.getElementById("send");
 
+// 🔹 scroll anchor (JS se inject)
+const scrollAnchor = document.createElement("div");
+scrollAnchor.id = "scroll-anchor";
+messagesDiv.appendChild(scrollAnchor);
+
 let chatHistory = JSON.parse(localStorage.getItem("ekaashiChat")) || [];
 
 // Date + 12-hour time
@@ -31,7 +36,17 @@ function saveHistory() {
     localStorage.setItem("ekaashiChat", JSON.stringify(chatHistory));
 }
 
-// Render messages + single delete
+// 🔹 Auto scroll (GUARANTEED)
+function scrollToBottom() {
+    requestAnimationFrame(() => {
+        scrollAnchor.scrollIntoView({
+            behavior: "smooth",
+            block: "end"
+        });
+    });
+}
+
+// Render messages
 function renderMessages() {
     messagesDiv.innerHTML = "";
 
@@ -43,7 +58,7 @@ function renderMessages() {
             <div class="time">${msg.time}</div>
         `;
 
-        // Laptop: right click
+        // Laptop: right click delete
         div.addEventListener("contextmenu", (e) => {
             e.preventDefault();
             if (confirm("Delete this message?")) {
@@ -53,7 +68,7 @@ function renderMessages() {
             }
         });
 
-        // Phone: long press
+        // Phone: long press delete
         let pressTimer;
         div.addEventListener("touchstart", () => {
             pressTimer = setTimeout(() => {
@@ -72,7 +87,8 @@ function renderMessages() {
         messagesDiv.appendChild(div);
     });
 
-    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    messagesDiv.appendChild(scrollAnchor);
+    scrollToBottom();
 }
 
 // Send message
@@ -90,15 +106,28 @@ function sendMessage() {
     renderMessages();
     input.value = "";
 
+    // typing indicator
+    const typingMsg = {
+        sender: "bot",
+        text: "typing...",
+        time: ""
+    };
+
+    chatHistory.push(typingMsg);
+    renderMessages();
+
     setTimeout(() => {
+        chatHistory.pop(); // remove typing
+
         chatHistory.push({
             sender: "bot",
             text: "Okie 🌷",
             time: getDateTime12Hour()
         });
+
         saveHistory();
         renderMessages();
-    }, 400);
+    }, 800);
 }
 
 // Events
@@ -110,35 +139,13 @@ input.addEventListener("keypress", (e) => {
 // Initial load
 renderMessages();
 
-// ================================
-// Mobile keyboard input auto-focus fix
-// ================================
-
+// 🔹 Mobile keyboard fix
 input.addEventListener("focus", () => {
-    setTimeout(() => {
-        input.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
-    }, 300);
+    setTimeout(scrollToBottom, 300);
 });
 
-// Extra safety for Android Chrome
 if (window.visualViewport) {
     window.visualViewport.addEventListener("resize", () => {
-        setTimeout(() => {
-            input.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-        }, 300);
+        setTimeout(scrollToBottom, 300);
     });
 }
-
-// Ensure input works even after reload / offline
-window.addEventListener("load", () => {
-    input.blur();
-    setTimeout(() => {
-        input.focus();
-    }, 100);
-});
