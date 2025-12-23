@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Assistant</title>
-     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+    <title>E-Assistant (Offline First Chat)</title>
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,9 +14,20 @@
     <div class="app">
         <main class="chat" id="messages"></main>
         <footer class="input-area">
+            <button id="clear">Clear</button>
             <input type="text" id="input" placeholder="Type here..." />
             <button id="send">Send</button>
         </footer>
+    </div>
+
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-box">
+            <p id="modalText">Are you sure?</p>
+            <div class="modal-actions">
+                <button id="modalCancel">Cancel</button>
+                <button id="modalConfirm">Delete</button>
+            </div>
+        </div>
     </div>
 
     <script src="script.js"></script>

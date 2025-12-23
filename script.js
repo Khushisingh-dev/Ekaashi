@@ -5,19 +5,41 @@ if ("serviceWorker" in navigator) {
 const messagesDiv = document.getElementById("messages");
 const input = document.getElementById("input");
 const sendBtn = document.getElementById("send");
+const clearBtn = document.getElementById("clear");
 const inputArea = document.querySelector(".input-area");
 
-// scroll anchor
-const scrollAnchor = document.createElement("div");
-scrollAnchor.id = "scroll-anchor";
-messagesDiv.appendChild(scrollAnchor);
+  //  CUSTOM CONFIRM MODAL
+const modal = document.getElementById("confirmModal");
+const modalText = document.getElementById("modalText");
+const modalCancel = document.getElementById("modalCancel");
+const modalConfirm = document.getElementById("modalConfirm");
 
+let confirmAction = null;
+
+function openConfirm(text, action) {
+  modalText.textContent = text;
+  confirmAction = action;
+  modal.classList.remove("hidden");
+}
+
+function closeConfirm() {
+  modal.classList.add("hidden");
+  confirmAction = null;
+}
+
+modalCancel.addEventListener("click", closeConfirm);
+
+modalConfirm.addEventListener("click", () => {
+  if (confirmAction) confirmAction();
+  closeConfirm();
+});
+
+  //  CHAT LOGIC
 let chatHistory = JSON.parse(localStorage.getItem("ekaashiChat")) || [];
 
-// Date + time (12 hour)
+// Date + time
 function getDateTime12Hour() {
   const now = new Date();
-
   const date = now.toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "short",
@@ -37,13 +59,12 @@ function saveHistory() {
   localStorage.setItem("ekaashiChat", JSON.stringify(chatHistory));
 }
 
-// chat ko input ki REAL height pata hoti hai
+// adjust padding so input never hides messages
 function adjustChatPadding() {
-  const height = inputArea.offsetHeight;
-  messagesDiv.style.paddingBottom = height + "px";
+  messagesDiv.style.paddingBottom = inputArea.offsetHeight + "px";
 }
 
-// Scroll to bottom
+// scroll bottom
 function scrollToBottom() {
   messagesDiv.scrollTop = messagesDiv.scrollHeight;
 }
@@ -60,36 +81,31 @@ function renderMessages() {
       <div class="time">${msg.time}</div>
     `;
 
-    // right click delete
-    div.addEventListener("contextmenu", (e) => {
-      e.preventDefault();
-      if (confirm("Delete this message?")) {
+    // right click / long press → custom popup
+    const deleteHandler = () => {
+      openConfirm("Delete this message?", () => {
         chatHistory.splice(index, 1);
         saveHistory();
         renderMessages();
-      }
+      });
+    };
+
+    div.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      deleteHandler();
     });
 
-    // long press delete
     let pressTimer;
     div.addEventListener("touchstart", () => {
-      pressTimer = setTimeout(() => {
-        if (confirm("Delete this message?")) {
-          chatHistory.splice(index, 1);
-          saveHistory();
-          renderMessages();
-        }
-      }, 600);
+      pressTimer = setTimeout(deleteHandler, 600);
     });
     div.addEventListener("touchend", () => clearTimeout(pressTimer));
 
     messagesDiv.appendChild(div);
   });
 
-  messagesDiv.appendChild(scrollAnchor);
-
-  adjustChatPadding();   // ⭐ FIX
-  scrollToBottom();      // ⭐ FIX
+  adjustChatPadding();
+  scrollToBottom();
 }
 
 // Send message
@@ -118,7 +134,7 @@ function sendMessage() {
   renderMessages();
 
   setTimeout(() => {
-    chatHistory.pop(); // remove typing
+    chatHistory.pop();
 
     chatHistory.push({
       sender: "bot",
@@ -132,19 +148,30 @@ function sendMessage() {
   }, 800);
 }
 
-// Events
+  //  EVENTS
+
 sendBtn.addEventListener("click", sendMessage);
+
 input.addEventListener("keydown", (e) => {
   if (e.key === "Enter") sendMessage();
 });
 
-// Initial + resize fixes
+// clear entire chat
+clearBtn.addEventListener("click", () => {
+  if (!chatHistory.length) return;
+
+  openConfirm("Clear entire chat?", () => {
+    chatHistory = [];
+    localStorage.removeItem("ekaashiChat");
+    renderMessages();
+    input.focus();
+  });
+});
+
+// load & resize
 window.addEventListener("load", () => {
   adjustChatPadding();
-  scrollToBottom();
+  renderMessages();
 });
 
 window.addEventListener("resize", adjustChatPadding);
-
-// initial render
-renderMessages();

@@ -89,6 +89,7 @@ body {
 
 .input-area {
     display: flex;
+    gap: 12px;              
     padding: 15px;
     background: #16161c;
     border-top: 1px solid #2a2a35;
@@ -105,10 +106,10 @@ input {
     font-size: 16px;
     border-radius: 8px;
     outline: none;
+    margin: 0;              
 }
 
 button {
-    margin-left: 12px;
     padding: 12px 20px;
     font-size: 16px;
     background: #2d2d3a;
@@ -116,51 +117,160 @@ button {
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 button:hover {
     background: #3a3a4a;
 }
 
-@media (max-width: 460px) {
+#clear {
+    background: #1a1a22;
+    border: 1px solid #2a2a35;
+    opacity: 0.8;
+}
 
-    body {
-        min-height: 100dvh;
-        overflow-y: auto;
-    }
+#clear:hover {
+    opacity: 1;
+}
 
-    html,
-    body {
-        scroll-behavior: smooth;
-    }
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
 
-    .app {
-        height: 100dvh;
-    }
+.modal.hidden {
+    display: none;
+}
 
-    .chat {
-        padding-bottom: 150px;
-    }
+.modal-box {
+    background: #16161c;
+    padding: 22px 20px;
+    border-radius: 14px;
+    width: 85%;
+    max-width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
 
-    .input-area {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-    }
+.modal-box p {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
 
-    input {
-        font-size: 16px;
-        padding: 10px 12px;
-    }
+.modal-actions {
+    display: flex;
+    gap: 12px;
+}
 
-    button {
-        padding: 10px 14px;
-        font-size: 15px;
-    }
+.modal-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+}
 
-    .message {
-        max-width: 85%;
-        font-size: 16px;
-    }
+#modalCancel {
+    background: #2a2a35;
+    color: #fff;
+}
+
+#modalConfirm {
+    background: #3a3a4a;
+    color: #fff;
+}
+
+/* ===============================
+   MOBILE (phones)
+================================ */
+@media (max-width: 480px) {
+
+  .header {
+    font-size: 20px;
+    padding: 14px;
+  }
+
+  .chat {
+    padding: 12px;
+  }
+
+  .message {
+    max-width: 85%;
+    font-size: 16px;
+  }
+
+  .input-area {
+    padding: 10px;
+  }
+
+  input {
+    font-size: 16px;
+    padding: 10px 12px;
+    margin-left: 0;
+  }
+
+  button {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  #clear {
+    padding: 10px 12px;
+  }
+}
+
+/* ===============================
+   TABLET (portrait + landscape)
+================================ */
+@media (min-width: 481px) and (max-width: 900px) {
+
+  .header {
+    font-size: 22px;
+    padding: 16px;
+  }
+
+  .chat {
+    padding: 16px;
+  }
+
+  .message {
+    max-width: 75%;
+    font-size: 17px;
+  }
+
+  .input-area {
+    padding: 12px;
+  }
+
+  input {
+    font-size: 16px;
+    padding: 11px 14px;
+  }
+
+  button {
+    padding: 11px 16px;
+    font-size: 15px;
+  }
+}
+
+/* ===============================
+   SMALL LAPTOPS
+================================ */
+@media (min-width: 901px) and (max-width: 1200px) {
+
+  .message {
+    max-width: 65%;
+    font-size: 18px;
+  }
+
+  .header {
+    font-size: 24px;
+  }
 }
