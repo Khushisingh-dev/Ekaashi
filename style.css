@@ -95,10 +95,11 @@ body {
     border-top: 1px solid #2a2a35;
     width: 100%;
     flex-shrink: 0;
+    flex-wrap: nowrap; 
 }
 
 input {
-    flex: 1;
+  
     background: #0f0f12;
     border: 1px solid #2a2a35;
     color: #eaeaea;
@@ -106,7 +107,9 @@ input {
     font-size: 16px;
     border-radius: 8px;
     outline: none;
-    margin: 0;              
+    margin: 0;  
+    flex: 1 1 auto;     /* ⭐ */
+    min-width: 0;       /* ⭐ PHONE FIX */            
 }
 
 button {
@@ -117,6 +120,8 @@ button {
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;     /* ⭐ */
     white-space: nowrap;
 }
 
@@ -207,18 +212,18 @@ button:hover {
   }
 
   .input-area {
-    padding: 10px;
-    gap: 8px;              /* ⭐ buttons chipkenge nahi */
+    padding: 8px;
+    gap: 6px;              /* ⭐ buttons chipkenge nahi */
   }
 
   input {
     font-size: 16px;
-    padding: 10px 12px;
+    padding: 10px ;
     min-width: 0;          /* ⭐ MOST IMPORTANT */
   }
 
   button {
-    padding: 10px 14px;
+    padding: 10px 12px;
     font-size: 14px;
     flex-shrink: 0;        /* ⭐ button hide nahi hoga */
   }
