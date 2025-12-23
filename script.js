@@ -1,14 +1,22 @@
+/* ==========================
+   SERVICE WORKER
+========================== */
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("/service-worker.js");
 }
 
+/* ==========================
+   ELEMENTS
+========================== */
 const messagesDiv = document.getElementById("messages");
 const input = document.getElementById("input");
 const sendBtn = document.getElementById("send");
 const clearBtn = document.getElementById("clear");
 const inputArea = document.querySelector(".input-area");
 
-  //  CUSTOM CONFIRM MODAL
+/* ==========================
+   CUSTOM CONFIRM MODAL
+========================== */
 const modal = document.getElementById("confirmModal");
 const modalText = document.getElementById("modalText");
 const modalCancel = document.getElementById("modalCancel");
@@ -34,10 +42,14 @@ modalConfirm.addEventListener("click", () => {
   closeConfirm();
 });
 
-  //  CHAT LOGIC
+/* ==========================
+   CHAT DATA
+========================== */
 let chatHistory = JSON.parse(localStorage.getItem("ekaashiChat")) || [];
 
-// Date + time
+/* ==========================
+   DATE + TIME
+========================== */
 function getDateTime12Hour() {
   const now = new Date();
   const date = now.toLocaleDateString("en-GB", {
@@ -54,22 +66,29 @@ function getDateTime12Hour() {
   return `${date} • ${hours}:${minutes} ${ampm}`;
 }
 
-// Save history
+/* ==========================
+   SAVE
+========================== */
 function saveHistory() {
   localStorage.setItem("ekaashiChat", JSON.stringify(chatHistory));
 }
 
-// adjust padding so input never hides messages
+/* ==========================
+   PADDING + SCROLL FIX
+========================== */
 function adjustChatPadding() {
   messagesDiv.style.paddingBottom = inputArea.offsetHeight + "px";
 }
 
-// scroll bottom
 function scrollToBottom() {
-  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  requestAnimationFrame(() => {
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  });
 }
 
-// Render messages
+/* ==========================
+   RENDER MESSAGES
+========================== */
 function renderMessages() {
   messagesDiv.innerHTML = "";
 
@@ -81,7 +100,7 @@ function renderMessages() {
       <div class="time">${msg.time}</div>
     `;
 
-    // right click / long press → custom popup
+    // delete (right click / long press)
     const deleteHandler = () => {
       openConfirm("Delete this message?", () => {
         chatHistory.splice(index, 1);
@@ -108,7 +127,9 @@ function renderMessages() {
   scrollToBottom();
 }
 
-// Send message
+/* ==========================
+   SEND MESSAGE
+========================== */
 function sendMessage() {
   const text = input.value.trim();
   if (!text) return;
@@ -121,6 +142,7 @@ function sendMessage() {
 
   saveHistory();
   renderMessages();
+
   input.value = "";
   input.focus();
 
@@ -144,12 +166,15 @@ function sendMessage() {
 
     saveHistory();
     renderMessages();
+
+    setTimeout(scrollToBottom, 50);
     input.focus();
   }, 800);
 }
 
-  //  EVENTS
-
+/* ==========================
+   EVENTS
+========================== */
 sendBtn.addEventListener("click", sendMessage);
 
 input.addEventListener("keydown", (e) => {
@@ -168,10 +193,24 @@ clearBtn.addEventListener("click", () => {
   });
 });
 
-// load & resize
+/* ==========================
+   LOAD + RESIZE + KEYBOARD FIX
+========================== */
 window.addEventListener("load", () => {
-  adjustChatPadding();
   renderMessages();
+  adjustChatPadding();
+  scrollToBottom();
 });
 
-window.addEventListener("resize", adjustChatPadding);
+window.addEventListener("resize", () => {
+  adjustChatPadding();
+  scrollToBottom();
+});
+
+// 🔥 MOBILE KEYBOARD FIX
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", () => {
+    adjustChatPadding();
+    scrollToBottom();
+  });
+}
