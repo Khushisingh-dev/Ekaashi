@@ -17,16 +17,22 @@
     font-family: 'Crimson Text', serif;
 }
 
-html,
+/* html,
 body {
     height: 100%;
     overflow: hidden;
+} */
+
+html,
+body {
+    height: 100%;
 }
 
 body {
     background: #0f0f12;
     color: #eaeaea;
     min-height: 100vh;
+    overflow: hidden; /* desktop ke liye ok */
 }
 
 .app {
@@ -196,6 +202,14 @@ button:hover {
    PHONE ONLY
 ================================ */
 @media (max-width: 600px) {
+
+  body {
+    overflow: auto;      /* ⭐ MOBILE FIX */
+  }
+
+  .app {
+    height: 100dvh;      /* mobile viewport fix */
+  }
 
   .header {
     font-size: 20px;
