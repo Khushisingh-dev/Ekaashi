@@ -27,6 +27,7 @@ body {
 body {
   background: #0f0f12;
   color: #eaeaea;
+  overflow: hidden;
 }
 
 /* ======================
@@ -96,6 +97,9 @@ body {
   padding: 14px;
   background: #16161c;
   border-top: 1px solid #2a2a35;
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
 }
 
 input {
