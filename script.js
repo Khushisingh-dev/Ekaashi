@@ -127,6 +127,25 @@ function renderMessages() {
   scrollToBottom();
 }
 
+// Add specific replies
+function getBotReply(userText) {
+  const text = userText.toLowerCase().trim();
+
+  if (text === "hi" || text === "hello" || text === "hey") {
+    return "Hello 😀";
+  }
+
+  if (text === "thank you" || text === "thanks" || text === "thanku") {
+    return "You're welcome 😊";
+  }
+
+  if (text === "bye" || text === "goodbye") {
+    return "Take care ❤️";
+  }
+
+  return "Okie 🌷";
+}
+
 /* ==========================
    SEND MESSAGE
 ========================== */
@@ -158,11 +177,14 @@ function sendMessage() {
   setTimeout(() => {
     chatHistory.pop();
 
+    const reply = getBotReply(text);
+
     chatHistory.push({
       sender: "bot",
-      text: "Okie 🌷",
+      text: reply,
       time: getDateTime12Hour()
     });
+
 
     saveHistory();
     renderMessages();
