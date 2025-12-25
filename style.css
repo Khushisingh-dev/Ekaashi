@@ -56,8 +56,8 @@ body {
 }
 
 .welcome-logo {
-  width: 140px;
-  height: 140px;
+  width: 160px;
+  height: 160px;
   margin-bottom: 18px;
 }
 
@@ -222,34 +222,6 @@ button:hover {
   font-size: 15px;
 }
 
-/* ======================
-   MOBILE ONLY
-====================== */
-/* @media (max-width: 600px) {
-  .chat {
-    padding: 12px;
-  }
-
-  .message {
-    max-width: 85%;
-    font-size: 16px;
-  }
-
-  .input-area {
-    padding: 8px;
-    gap: 6px;
-  }
-
-  input {
-    font-size: 16px;
-    padding: 10px;
-  }
-
-  button {
-    font-size: 14px;
-    padding: 10px 12px;
-  }
-} */
 
 /* ======================
    RESPONSIVE (MOBILE)
