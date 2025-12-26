@@ -11,6 +11,11 @@ const clearBtn = document.getElementById("clear");
 const inputArea = document.querySelector(".input-area");
 const welcomeScreen = document.getElementById("welcomeScreen");
 
+// about popup elements
+const knowMoreBtn = document.getElementById("knowMoreBtn");
+const aboutPopup = document.getElementById("aboutPopup");
+const aboutClose = document.getElementById("aboutClose");
+
 // modal
 const modal = document.getElementById("confirmModal");
 const modalText = document.getElementById("modalText");
@@ -43,11 +48,7 @@ modalConfirm.onclick = () => {
 // time
 function getDateTime12Hour() {
   const d = new Date();
-  const date = d.toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric"
-  });
+  const date = d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
   let h = d.getHours();
   const m = d.getMinutes().toString().padStart(2, "0");
   const ap = h >= 12 ? "PM" : "AM";
@@ -60,7 +61,7 @@ function saveHistory() {
   localStorage.setItem("ekaashiChat", JSON.stringify(chatHistory));
 }
 
-// welcome screen (pure state based)
+// welcome screen state
 function updateWelcomeScreen() {
   const hasRealMsg = chatHistory.some(m => m.text !== "typing...");
   welcomeScreen.style.display = hasRealMsg ? "none" : "flex";
@@ -93,10 +94,7 @@ function renderMessages() {
         renderMessages();
       });
 
-    div.oncontextmenu = e => {
-      e.preventDefault();
-      del();
-    };
+    div.oncontextmenu = e => (e.preventDefault(), del());
 
     let t;
     div.ontouchstart = () => (t = setTimeout(del, 600));
@@ -124,41 +122,33 @@ function sendMessage() {
   const text = input.value.trim();
   if (!text) return;
 
-  chatHistory.push({
-    sender: "user",
-    text,
-    time: getDateTime12Hour()
-  });
-
+  chatHistory.push({ sender: "user", text, time: getDateTime12Hour() });
   saveHistory();
   renderMessages();
-
   input.value = "";
 
-  chatHistory.push({
-    sender: "bot",
-    text: "typing...",
-    time: ""
-  });
-
+  chatHistory.push({ sender: "bot", text: "typing...", time: "" });
   renderMessages();
 
   setTimeout(() => {
     chatHistory.pop();
-    chatHistory.push({
-      sender: "bot",
-      text: getBotReply(text),
-      time: getDateTime12Hour()
-    });
+    chatHistory.push({ sender: "bot", text: getBotReply(text), time: getDateTime12Hour() });
     saveHistory();
     renderMessages();
   }, 700);
 }
 
 // events
-sendBtn.onclick = sendMessage;
+sendBtn.onclick = () => {
+  sendMessage();
+  input.blur(); // mobile keyboard fix
+};
+
 input.onkeydown = e => {
-  if (e.key === "Enter") sendMessage();
+  if (e.key === "Enter") {
+    sendMessage();
+    input.blur(); // mobile keyboard fix
+  }
 };
 
 clearBtn.onclick = () => {
@@ -167,7 +157,19 @@ clearBtn.onclick = () => {
     chatHistory = [];
     localStorage.removeItem("ekaashiChat");
     renderMessages();
+    input.blur(); // mobile keyboard fix
   });
+};
+
+// about popup
+knowMoreBtn.onclick = e => {
+  e.preventDefault();
+  input.blur(); // prevent keyboard open
+  aboutPopup.classList.remove("hidden");
+};
+
+aboutClose.onclick = () => {
+  aboutPopup.classList.add("hidden");
 };
 
 // init
@@ -175,6 +177,7 @@ window.onload = () => {
   renderMessages();
 };
 
+// resize
 window.onresize = () => {
   adjustChatPadding();
   scrollToBottom();

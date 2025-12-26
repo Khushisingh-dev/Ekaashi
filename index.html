@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Assistant (Offline First Chat)</title>
+    <title>Ekaashi — Offline First Chat</title>
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,20 +13,45 @@
 
     <div class="app">
         <main class="chat" id="messages"></main>
+
+        <!-- welcome screen -->
         <div id="welcomeScreen" class="welcome-screen">
             <div class="welcome-inner">
                 <img src="favicon.png" alt="Ekaashi" class="welcome-logo">
                 <h1>Ekaashi</h1>
                 <p>Your offline-first assistant 🌷</p>
+                <button id="knowMoreBtn" class="know-more-btn">Know more</button>
             </div>
         </div>
+
+        <!-- input area -->
         <footer class="input-area">
             <button id="clear">Clear</button>
-            <input type="text" id="input" placeholder="Type here..." />
+            <input type="text" id="input" placeholder="Type here..." autocomplete="off">
             <button id="send">Send</button>
         </footer>
     </div>
 
+    <!-- about popup -->
+    <div id="aboutPopup" class="about-popup hidden">
+        <div class="about-box">
+            <button id="aboutClose" class="about-close">×</button>
+            <img src="favicon.png" alt="Ekaashi" class="about-logo">
+            <h2>Ekaashi</h2>
+            <p class="about-text">Ekaashi is a offline-first chat assistant.
+                It works without an internet connection and stores all chats locally on your device.
+                Replies are intentionally simple — basic responses for common greetings, and a neutral “Okie” for
+                everything else.</p>
+            <p class="about-sub">Elsewhere</p>
+            <div class="about-links">
+                <a href="https://www.linkedin.com/in/khushisingh50" aria-label="LinkedIn">in</a>
+                <a href="ksingh237890@gmail.com" aria-label="Email">@</a>
+                <a href="https://www.x.com/Khushhiisingh" aria-label="x">X</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- confirm modal -->
     <div id="confirmModal" class="modal hidden">
         <div class="modal-box">
             <p id="modalText">Are you sure?</p>
