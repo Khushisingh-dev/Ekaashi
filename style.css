@@ -10,7 +10,6 @@
   font-weight: 700;
 }
 
-/* reset */
 * {
   margin: 0;
   padding: 0;
@@ -29,14 +28,12 @@ body {
   overflow: hidden;
 }
 
-/* app layout */
 .app {
   display: flex;
   flex-direction: column;
   height: 100dvh;
 }
 
-/* welcome screen */
 .welcome-screen {
   position: absolute;
   inset: 0;
@@ -75,7 +72,6 @@ body {
   margin-bottom: 16px;
 }
 
-/* know more button */
 .know-more-btn {
   pointer-events: auto;
   margin-top: 6px;
@@ -92,7 +88,6 @@ body {
   background: #1a1a22;
 }
 
-/* chat area */
 .chat {
   flex: 1;
   padding: 20px;
@@ -107,7 +102,6 @@ body {
   display: none;
 }
 
-/* messages */
 .message {
   width: fit-content;
   max-width: 60%;
@@ -137,7 +131,6 @@ body {
   margin-top: 6px;
 }
 
-/* input area */
 .input-area {
   display: flex;
   gap: 12px;
@@ -186,7 +179,6 @@ button:hover {
   opacity: 1;
 }
 
-/* confirm modal */
 .modal {
   position: fixed;
   inset: 0;
@@ -215,24 +207,20 @@ button:hover {
   gap: 12px;
 }
 
-/* buttons equal size */
 .modal-actions button {
   flex: 1;
-  /* equal width */
   padding: 10px 0;
   font-size: 15px;
   border-radius: 8px;
   margin-top: 12px;
 }
 
-/* cancel button */
 #modalCancel {
   background: #1a1a22;
   border: 1px solid #2a2a35;
   color: #cfcfe6;
 }
 
-/* confirm button */
 #modalConfirm {
   background: #2d2d3a;
   color: #ffffff;
@@ -242,8 +230,6 @@ button:hover {
   background: #3a3a4a;
 }
 
-
-/* about popup overlay */
 .about-popup {
   position: fixed;
   inset: 0;
@@ -258,7 +244,6 @@ button:hover {
   display: none;
 }
 
-/* about box */
 .about-box {
   position: relative;
   background: #16161c;
@@ -269,7 +254,6 @@ button:hover {
   text-align: center;
 }
 
-/* close button */
 .about-close {
   position: absolute;
   top: 10px;
@@ -308,8 +292,6 @@ button:hover {
   opacity: 0.85;
 }
 
-
-/* contact links */
 .about-links {
   display: flex;
   justify-content: center;
@@ -331,7 +313,6 @@ button:hover {
 
 @media (max-width: 600px) {
 
-  /* welcome */
   .welcome-inner {
     max-width: 260px;
   }
@@ -354,7 +335,6 @@ button:hover {
     padding: 7px 16px;
   }
 
-  /* chat */
   .chat {
     padding: 12px;
   }
@@ -369,7 +349,6 @@ button:hover {
     font-size: 11px;
   }
 
-  /* input */
   .input-area {
     gap: 8px;
     padding: 10px;
@@ -385,7 +364,6 @@ button:hover {
     padding: 10px 14px;
   }
 
-  /* about popup */
   .about-box {
     width: 88%;
     height: auto;
