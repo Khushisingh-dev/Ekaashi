@@ -56,13 +56,15 @@ No frameworks. No libraries. Just clean fundamentals.
 ---
 
 ## 📂 Project Structure
-
-├── index.html <br>
-├── style.css <br>
-├── script.js <br>
-├── service-worker. <br>
-├── favicon.png <br>
-└── fonts/ <br>
+<pre>
+├── index.html 
+├── style.css 
+├── script.js 
+├── service-worker.
+├── favicon.png
+├── LICENSE.txt
+└── fonts/ 
+</pre>
 
 ## 📄 License
 
