@@ -1,4 +1,4 @@
-const CACHE_NAME = "ekaashi-cache-v42";
+const CACHE_NAME = "ekaashi-cache-v46";
 
 const FILES_TO_CACHE = [
   "/",
