@@ -1,4 +1,4 @@
-const CACHE_NAME = "ekaashi-cache-v48";
+const CACHE_NAME = "ekaashi-cache-v49";
 
 const FILES_TO_CACHE = [
   "/",
@@ -7,6 +7,7 @@ const FILES_TO_CACHE = [
   "/script.js",
   "/manifest.json",
   "/favicon.png",
+  "/icon.png",
   "/fonts/CrimsonText-Regular.ttf",
   "/fonts/CrimsonText-Bold.ttf"
 ];
