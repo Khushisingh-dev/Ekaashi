@@ -1,10 +1,12 @@
-const CACHE_NAME = "ekaashi-cache-v47";
+const CACHE_NAME = "ekaashi-cache-v48";
 
 const FILES_TO_CACHE = [
   "/",
   "/index.html",
   "/style.css",
   "/script.js",
+  "/manifest.json",
+  "/favicon.png",
   "/fonts/CrimsonText-Regular.ttf",
   "/fonts/CrimsonText-Bold.ttf"
 ];
@@ -39,6 +41,10 @@ self.addEventListener("activate", (event) => {
 
 // Fetch strategy
 self.addEventListener("fetch", (event) => {
+
+  if (event.request.url.startsWith("http") === false) {
+    return;
+  }
   // For HTML: always try network first
   if (event.request.mode === "navigate") {
     event.respondWith(
