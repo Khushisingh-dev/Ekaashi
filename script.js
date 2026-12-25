@@ -188,3 +188,12 @@ window.visualViewport?.addEventListener("resize", () => {
   adjustChatPadding();
   scrollToBottom();
 });
+
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then(registrations => {
+    registrations.forEach(registration => {
+      registration.unregister();
+    });
+  });
+}
