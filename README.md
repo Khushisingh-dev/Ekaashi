@@ -1,7 +1,7 @@
 # Ekaashi 🌷  
-**Offline-First Chat Assistant**
+**Chat Assistant**
 
-Ekaashi is a minimal, offline-first chat assistant built using **Vanilla JavaScript**, designed to work entirely without an internet connection.  
+Ekaashi is a minimal, chat assistant built using **Vanilla JavaScript**, 
 All conversations are stored locally on the user’s device, making it fast, private, and reliable.
 
 This project focuses on simplicity, performance, and thoughtful UX rather than heavy AI or external APIs.
@@ -10,18 +10,12 @@ This project focuses on simplicity, performance, and thoughtful UX rather than h
 
 ## ✨ Features
 
-- **Offline-First**  
-  Works completely without an internet connection.
 
 - **Local Chat Storage**  
   Conversations are stored securely in the browser using `localStorage`.
 
 - **Minimal Chat UI**  
   Clean, distraction-free interface with a focus on readability.
-
-- **Rule-Based Replies**  
-  Simple responses for common greetings like *hi*, *hello*, *thanks*, *bye* —  
-  all other inputs receive a neutral **“Okie”** reply.
 
 - **Typing Indicator**  
   Simulates a natural reply delay for better user experience.
@@ -38,9 +32,6 @@ This project focuses on simplicity, performance, and thoughtful UX rather than h
 - **Responsive Design**  
   Optimized for mobile, tablet, and desktop screens.
 
-- **Progressive Web App (PWA)**  
-  Service Worker enabled for offline caching and installability.
-
 ---
 
 ## 🧠 Tech Stack
@@ -49,7 +40,6 @@ This project focuses on simplicity, performance, and thoughtful UX rather than h
 - **CSS3** – Styling & responsive layout  
 - **Vanilla JavaScript** – App logic  
 - **LocalStorage API** – Persistent offline data  
-- **Service Worker** – Offline support (PWA)
 
 No frameworks. No libraries. Just clean fundamentals.
 
@@ -60,7 +50,6 @@ No frameworks. No libraries. Just clean fundamentals.
 ├── index.html 
 ├── style.css 
 ├── script.js 
-├── service-worker.
 ├── favicon.png
 ├── LICENSE.txt
 └── fonts/ 
